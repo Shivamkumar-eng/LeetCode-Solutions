@@ -1,21 +1,22 @@
 class Solution:
-    def maxProduct(self, nums: list[int]) -> int:
-        max_product = float('-inf')
-        
-        # 1. Forward Pass (Your exact logic)
-        product = 1
-        for i in range(len(nums)):
-            product *= nums[i]
-            max_product = max(product, max_product)
-            if product == 0:
-                product = 1
-                
-        # 2. Backward Pass (Fixes the odd-negative problem)
-        product = 1
-        for i in range(len(nums) - 1, -1, -1):
-            product *= nums[i]
-            max_product = max(product, max_product)
-            if product == 0:
-                product = 1
-                
-        return max_product
+
+    def maxProduct(self, nums: List[int]) -> int:
+        if not nums:
+            return 0
+
+        max_product = nums[0]
+        min_product = nums[0]
+        answer = nums[0]
+
+        for i in range(1, len(nums)):
+            num = nums[i]
+
+            if num < 0:
+                max_product, min_product = min_product, max_product
+
+            max_product = max(num, num * max_product)
+            min_product = min(num, num * min_product)
+
+            answer = max(answer, max_product)
+
+        return answer
