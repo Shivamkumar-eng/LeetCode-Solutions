@@ -6,3 +6,5 @@ class Solution:
             if compliment in dic:
                 return [ dic[compliment],i]
             dic[nums[i]]=i
+
+
