@@ -1,15 +1,18 @@
 class Solution:
     def kthDistinct(self, arr: list[str], k: int) -> str:
-        dic = {}
-
+        dic={}
+        count=0
+        ans=[]
         for i in arr:
-            dic[i] = dic.get(i, 0) + 1
-
-        for i in arr:
-            if dic[i] == 1:
-                k -= 1
-
-                if k == 0:
-                    return i
-
-        return ""
+            if i in dic:
+                dic[i]+=1
+            else:
+                dic[i]=1
+        for j in dic:
+            if dic[j]==1:
+                count+=1
+                ans.append(j)
+        if count<k:
+            return ""
+        else:
+            return ans[k-1]
